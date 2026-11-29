@@ -9,9 +9,9 @@
 
 
 #define N 2     // rate=1/N
-#define USIZE 5 // the number of inforamtion
+#define USIZE 6 // the number of inforamtion
 #define M 2     // number of registers
-#define P 0.2   // error probability of BSC
+#define P 0.1   // error probability of BSC
 
 
 
@@ -19,26 +19,21 @@
 
 int main(){
 
+    int i,j;
 
     // generator matrix
     int **g = malloc(N * sizeof(*g));
     int gSize = N;
-    int *gColumnSize = malloc(N * sizeof(N));
-
-    g[0] = malloc((M+1) * sizeof(int));
-    gColumnSize[0] = M+1;
-    g[0][0] = 1; 
-    g[0][1] = 1;
-    g[0][2] = 1;
-
-    g[1] = malloc((M+1) * sizeof(int));
-    gColumnSize[1] = M+1;
-    g[1][0] = 1; 
-    g[1][1] = 0;
-    g[1][2] = 1;
+    int *gColumnSize = malloc(gSize * sizeof(N));
 
 
-    int i,j;
+    for(i=0;i<gSize;i++){
+        g[i] = malloc((M+1) * sizeof(*(g[i])));
+        gColumnSize[i] = M+1;
+        for(j=0;j<(M+1);j++)
+            g[i][j] = rand() & 1;   // rand()%2
+    }
+
     printf("g(D) = \n");
     for(i=0;i<gSize;i++){
         for(j=0;j<gColumnSize[i];j++){
@@ -46,11 +41,31 @@ int main(){
         }
         printf("\n");
     }
+    // g[0] = malloc((M+1) * sizeof(int));
+    // gColumnSize[0] = M+1;
+    // g[0][0] = 1; 
+    // g[0][1] = 1;
+    // g[0][2] = 1;
+
+    // g[1] = malloc((M+1) * sizeof(int));
+    // gColumnSize[1] = M+1;
+    // g[1][0] = 1; 
+    // g[1][1] = 0;
+    // g[1][2] = 1;
+
 
 
     // information bits
-    int u[USIZE] = {1,0,0,1,1};
+    // int u[USIZE] = {1,0,0,1,1};
+    int *u = malloc(USIZE * sizeof(*u));
     int uSize = USIZE;
+
+    for(i=0;i<uSize;i++){
+        u[i] = rand() & 1;
+    }
+
+
+
     printf("u(D) = \n");
     for(i=0;i<uSize;i++){
         printf("%d ", u[i]);
